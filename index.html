@@ -23,6 +23,49 @@ footer{text-align:center;padding:35px;color:#8290a5;margin-top:70px;border-top:1
 @media(max-width:600px){.hero h1{font-size:34px}nav a{margin-left:8px;font-size:13px}}
 </style>
 </head>
+ <div style="text-align:center; padding:20px;">
+<button onclick="ecouterAudio()" style="background:#087bff;color:white;padding:15px 25px;border:0;border-radius:10px;font-size:17px;">
+🔊 ÉCOUTER L'AUDIO
+</button>
+</div>
+
+<script>
+function ecouterAudio() {
+window.speechSynthesis.cancel();
+
+const message = Bienvenue sur CFA Bot !
+
+Si tu es nouveau, écoute cet audio jusqu'à la fin pour découvrir comment accéder à CFA Bot.
+
+Si tu souhaites créer un compte sur 1xBet ou MelBet, utilise l'un des liens disponibles sous cet audio et renseigne le code promo CFA52, s'il est accepté par la plateforme.
+
+Si tu possèdes déjà un compte, vérifie les conditions de la plateforme avant toute nouvelle inscription.
+
+Après ton inscription, complète ton profil personnel, notamment ton numéro de téléphone et ton adresse e-mail.
+
+Ne dépose que si tu peux te le permettre et après avoir vérifié les conditions de la plateforme.
+
+Une fois les étapes terminées, contacte-nous pour obtenir de l'aide concernant les signaux de jeu. Attention, aucun pronostic ne garantit un gain.
+
+Pour toute question, contacte notre assistance WhatsApp.
+
+Merci de m'avoir écouté jusqu'à la fin et bienvenue sur CFA Bot !;
+
+const voix = new SpeechSynthesisUtterance(message);
+voix.lang = "fr-FR";
+voix.rate = 0.9;
+
+const voixFrancaise = speechSynthesis.getVoices()
+.find(v => v.lang.startsWith("fr") &&
+/thomas|daniel|paul|henri/i.test(v.name))
+|| speechSynthesis.getVoices()
+.find(v => v.lang.startsWith("fr"));
+
+if (voixFrancaise) voix.voice = voixFrancaise;
+
+speechSynthesis.speak(voix);
+}
+</script> 
 <body>
 <header>
 <div class="logo">CFA<span>_Bot</span></div>
